@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown Preview | Free Live Editor</title>
+  <meta name="description" content="Live markdown editor with instant preview. Free, no signup, works offline.">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; }
+    .header { text-align: center; padding: 2rem 1rem 1rem; }
+    .header h1 { font-size: 2rem; background: linear-gradient(to right, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .header p { color: #9ca3af; margin-top: 0.5rem; }
+    .container { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem; max-width: 1400px; margin: 0 auto; height: calc(100vh - 120px); }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; height: auto; } }
+    .panel { display: flex; flex-direction: column; }
+    .panel-header { background: #1f1f1f; padding: 0.5rem 1rem; border-radius: 0.5rem 0.5rem 0 0; font-size: 0.875rem; color: #9ca3af; display: flex; justify-content: space-between; align-items: center; }
+    textarea { flex: 1; background: #111; border: 1px solid #333; border-top: none; border-radius: 0 0 0.5rem 0.5rem; padding: 1rem; color: #e5e5e5; font-family: 'SF Mono', Monaco, monospace; font-size: 14px; resize: none; line-height: 1.6; }
+    textarea:focus { outline: none; border-color: #60a5fa; }
+    .preview { flex: 1; background: #111; border: 1px solid #333; border-top: none; border-radius: 0 0 0.5rem 0.5rem; padding: 1rem; overflow: auto; line-height: 1.6; }
+    .preview h1, .preview h2, .preview h3 { margin: 1rem 0 0.5rem; color: #fff; }
+    .preview h1 { font-size: 1.75rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+    .preview h2 { font-size: 1.5rem; }
+    .preview h3 { font-size: 1.25rem; }
+    .preview p { margin: 0.5rem 0; color: #d1d5db; }
+    .preview code { background: #1f1f1f; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-family: 'SF Mono', Monaco, monospace; font-size: 0.875em; color: #f472b6; }
+    .preview pre { background: #1f1f1f; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin: 1rem 0; }
+    .preview pre code { background: none; padding: 0; color: #a5f3fc; }
+    .preview ul, .preview ol { margin: 0.5rem 0 0.5rem 1.5rem; color: #d1d5db; }
+    .preview blockquote { border-left: 3px solid #60a5fa; padding-left: 1rem; margin: 1rem 0; color: #9ca3af; }
+    .preview a { color: #60a5fa; }
+    .preview img { max-width: 100%; border-radius: 0.5rem; }
+    .preview table { border-collapse: collapse; margin: 1rem 0; width: 100%; }
+    .preview th, .preview td { border: 1px solid #333; padding: 0.5rem; text-align: left; }
+    .preview th { background: #1f1f1f; }
+    .btn { background: #60a5fa; color: #000; border: none; padding: 0.25rem 0.75rem; border-radius: 0.25rem; cursor: pointer; font-size: 0.75rem; }
+    .btn:hover { background: #3b82f6; }
+    .footer { text-align: center; padding: 1rem; color: #6b7280; font-size: 0.875rem; }
+    .footer a { color: #a78bfa; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📝 Markdown Preview</h1>
+    <p>Live editor with instant preview. Free.</p>
+  </div>
+  <div class="container">
+    <div class="panel">
+      <div class="panel-header">
+        <span>Markdown</span>
+        <button class="btn" onclick="copyMd()">Copy</button>
+      </div>
+      <textarea id="editor" placeholder="Type markdown here..."># Hello World
+
+Welcome to **Markdown Preview**!
+
+## Features
+
+- ✅ Live preview
+- ✅ Syntax highlighting
+- ✅ Copy to clipboard
+- ✅ Works offline
+
+## Code Example
+
+\`\`\`javascript
+const greeting = "Hello!";
+console.log(greeting);
+\`\`\`
+
+> This is a blockquote
+
+| Feature | Status |
+|---------|--------|
+| Tables  | ✅ Yes |
+| Links   | ✅ Yes |
+
+[Visit RevolutionAI](https://revolutionai.io)</textarea>
+    </div>
+    <div class="panel">
+      <div class="panel-header">
+        <span>Preview</span>
+        <button class="btn" onclick="copyHtml()">Copy HTML</button>
+      </div>
+      <div class="preview" id="preview"></div>
+    </div>
+  </div>
+  <div class="footer">Built by <a href="https://revolutionai.io">RevolutionAI</a></div>
+  <script>
+    const editor = document.getElementById('editor');
+    const preview = document.getElementById('preview');
+    function render() { preview.innerHTML = marked.parse(editor.value); }
+    editor.addEventListener('input', render);
+    render();
+    function copyMd() { navigator.clipboard.writeText(editor.value); }
+    function copyHtml() { navigator.clipboard.writeText(preview.innerHTML); }
+  </script>
+</body>
+</html>
